@@ -1,9 +1,8 @@
 ### VPC-01.1  Create the VPC
  Created a custom VPC (lab-vpc) with CIDR 10.0.0.0/16 to avoid IP conflicts for future VPC peering.
- '''bash
  
 aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=lab-vpc}]'
-'''
+
 ### VPC-01.2  Enable DNS hostnames on the VPC
 ''' Enabled DNS hostnames so EC2 instances launched inside lab-vpc receive public DNS names and resolve AWS managed services.'''
 
