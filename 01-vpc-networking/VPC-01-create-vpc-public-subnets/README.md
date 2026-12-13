@@ -1,7 +1,9 @@
 ### VPC-01.1  Create the VPC
  Created a custom VPC (lab-vpc) with CIDR 10.0.0.0/16 to avoid IP conflicts for future VPC peering.
  
+ '''bash
 aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=lab-vpc}]'
+'''
 
 ### VPC-01.2  Enable DNS hostnames on the VPC
 ''' Enabled DNS hostnames so EC2 instances launched inside lab-vpc receive public DNS names and resolve AWS managed services.'''
@@ -32,6 +34,11 @@ aws ec2 associate-route-table --route-table-id <public-rtb-id> --subnet-id <publ
 ''' Enabled automatic public IPv4 assignment on the public subnets so launched instances receive a reachable public IP without manual configuration.'''
 
 aws ec2 modify-subnet-attribute --subnet-id <public-a-id> --map-public-ip-on-launch
+
+### Verify
+aws ec2 describe-route-tables --filters Name=vpc-id,Values=<vpc-id> shows 0.0.0.0/0 pointing to the IGW on the public route table only.
+An instance launched in a public subnet (EC2-02) can reach the internet: curl -I https://aws.amazon.com.
+
 
 
 
