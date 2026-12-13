@@ -7,9 +7,10 @@ aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications 'ResourceType=v
 ```
 
 ### VPC-01.2  Enable DNS hostnames on the VPC
-''' Enabled DNS hostnames so EC2 instances launched inside lab-vpc receive public DNS names and resolve AWS managed services.'''
-
+ Enabled DNS hostnames so EC2 instances launched inside lab-vpc receive public DNS names and resolve AWS managed services.
+``` bash
 aws ec2 modify-vpc-attribute --vpc-id <vpc-id> --enable-dns-hostnames '{"Value":true}'
+```
 ### VPC-01.3  Create two public subnets in different Availability Zones 
 '''Two AZs are needed later for the load balancer (ELB-01) and for high availability'''
 
