@@ -16,7 +16,7 @@ IAM console > Users > lab-user-01 > Security credentials > Assign MFA device.
 Store the keys in a password manager or secrets store, never in Git, and plan to rotate them.
 aws iam create-access-key --user-name lab-user-01
 
-Verify
+### Verify
 ```
 aws iam get-user --user-name lab-user-01 returns the user. The first console login forces a password change.
 ``` 
