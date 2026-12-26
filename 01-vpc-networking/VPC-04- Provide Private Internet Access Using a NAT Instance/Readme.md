@@ -1,5 +1,5 @@
 ### 1. Launch NAT Instance (VPC-04.1)
-- Launched an Amazon Linux 2023 t2.micro instance in the *Public Subnet* with a public IP assigned.
+- Launched an Amazon Linux 2023 t3.micro instance in the *Public Subnet* with a public IP assigned.
 - Configured the Security Group to allow inbound traffic from the *Private Subnet CIDR* (10.0.x.0/24) and SSH access for setup.
 
 ### 2. Disable Source/Destination Check (VPC-04.2)
@@ -22,7 +22,7 @@ sudo service iptables save
 ### 4. Update Private Route Table (VPC-04.4)
 Replaced the default internet route (0.0.0.0/0) in the private route table to target the NAT instance:
 ```bash
-aws ec2 replace-route --route-table-id <private-rtb-id> --destination-cidr-block 0.0.0.0/0 --instance-id <nat-instance-id>
+aws ec2 replace-route --route-table-id <private-rtb-id> env5 -cidr-block 0.0.0.0/0 --instance-id <nat-instance-id>
 ```
 
 ### 5. Verification & Cleanup (VPC-04.5)
