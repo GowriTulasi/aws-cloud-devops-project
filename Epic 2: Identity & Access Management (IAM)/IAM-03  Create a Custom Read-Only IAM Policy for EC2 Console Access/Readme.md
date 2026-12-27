@@ -1,20 +1,29 @@
-### IAM-03.1  Write the policy document (ec2-readonly.json)
-Defines least-privilege read-only permissions in [ec2-readonly.json](./ec2-readonly.json) so users can view EC2 instances, load balancers, and CloudWatch metrics without making any changes.
 
-*Comparison with AWS Managed AmazonEC2ReadOnlyAccess:
-* *Tighter CloudWatch scope: AmazonEC2ReadOnlyAccess grants broad cloudwatch:* read actions, whereas this custom policy restricts CloudWatch strictly to GetMetricData and ListMetrics.
-* *No Auto Scaling access: AWS's built-in policy includes autoscaling:Describe*, while our custom policy limits visibility strictly to EC2, ELB, and CloudWatch
+## IAM-03: Create a Custom Least-Privilege IAM Policy
 
-### IAM-03.2  Validate the policy with IAM Access Analyzer
-Checks the JSON file with IAM Access Analyzer to catch syntax errors or overly broad permissions before uploading it to AWS.
- 
-aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://ec2-readonly.json
+### IAM-03.1: Write the Policy Document (ec2-readonly.json)
+*Summary:* Authored a custom least-privilege JSON policy restricting read-only visibility strictly to EC2, ELB, and specific CloudWatch metrics.
+* *Policy File:* [ec2-readonly.json](./ec2-readonly.json)
+* *Comparison with AmazonEC2ReadOnlyAccess:*
+  * *Tighter CloudWatch Scope:* Limits CloudWatch permissions strictly to GetMetricData and ListMetrics, unlike AWS's managed policy which grants broad cloudwatch:* read access.
+  * *No Auto Scaling Access:* Excludes autoscaling:Describe* permissions included in the AWS-managed policy to enforce strict least-privilege boundaries.
 
-### IAM-03.3  Create the managed policy
-Registers the validated JSON file as a reusable customer-managed policy (EC2ConsoleReadOnly) inside AWS IAM.
+---
 
-aws iam create-policy --policy-name EC2ConsoleReadOnly --policy-document file://ec2-readonly.json
+### IAM-03.2: Validate the Policy with IAM Access Analyzer
+*Summary:* Verified policy syntax and security best practices using IAM Access Analyzer prior to deployment.
+* *Command:*
+  bash
+  aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://ec2-readonly.json
+  
+* *Description:* Scans the JSON policy document to confirm valid IAM grammar and ensure no overly permissive statements or security warnings exist.
 
+---
 
-### Verify
-Access Analyzer returns no errors or security warnings. The policy ARN is recorded in the ticket.
+### IAM-03.3: Create the Managed Policy
+*Summary:* Registered the validated policy document as a reusable customer-managed policy (EC2ConsoleReadOnly) in AWS IAM.
+* *Command:*
+  bash
+  aws iam create-policy --policy-name EC2ConsoleReadOnly --policy-document file://ec2-readonly.json
+  
+* *Description:* Creates the custom policy inside IAM so it can be cleanly attached to groups and audited across the account.
