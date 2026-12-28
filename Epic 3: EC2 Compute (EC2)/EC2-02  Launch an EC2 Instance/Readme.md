@@ -12,12 +12,12 @@ aws ec2 enable-ebs-encryption-by-default
 
 ### EC2-02.2: Look up the latest Amazon Linux 2023 AMI from the public SSM parameter
 
-Summary: Dynamically retrieved the latest Amazon Linux 2023 AMI ID (ami-03bb220679d2049ac) from the public AWS Systems Manager Parameter Store.
+Summary: Retrieved the latest Amazon Linux 2023 AMI ID (ami-03bb220679d2049ac) from the public AWS Systems Manager Parameter Store.
 ``` bash
 aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text
 ```
 
-* *Description:* Queries the public SSM parameter path for the latest Amazon Linux 2023 (x86_64) image and outputs the plain-text AMI ID, eliminating hardcoded values that become outdated.
+* *Description:* Queries the public SSM parameter path for the latest Amazon Linux 2023 (x86_64) image and outputs the plain-text AMI ID.
 
 ### EC2-02.3: Launch the instance with IMDSv2 required and the instance profile attached
 
@@ -46,4 +46,4 @@ ssh -i lab-key.pem ec2-user@<public-ip>
 aws ssm start-session --target i-0cba8ef3e13e64c80
 ```
 
-* *Description:* Establishes shell access to the instance either via SSH using the lab-key.pem private key over port 22 or via an IAM-authenticated Session Manager tunnel using the attached lab-ec2-profile (requires the Session Manager plugin locally).
+* *Description:* Establishes shell access to the instance either via SSH using the lab-key.pem private or via an IAM-authenticated Session Manager tunnel using the attached lab-ec2-profile.
