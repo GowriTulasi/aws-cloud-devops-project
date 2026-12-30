@@ -11,8 +11,9 @@ Configure secure SSH access to an AWS EC2 instance by restricting inbound port 2
   ``` 
   PasswordAuthentication no
   PermitRootLogin no
- ```  
-* *Note:* Keep your current SSH session open while testing these changes to avoid locking yourself out.
+  ```
+  
+ * *Note:* Keep your current SSH session open while testing these changes to avoid locking yourself out.
 
 ### EC2-03.3 Validate the configuration and reload sshd
 * *Description:* Test the updated SSH configuration syntax for errors before safely reloading the SSH service to apply the new security rules.
