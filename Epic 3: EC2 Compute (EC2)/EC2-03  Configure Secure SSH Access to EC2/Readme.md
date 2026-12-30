@@ -19,7 +19,7 @@ Configure secure SSH access to an AWS EC2 instance by restricting inbound port 2
 * *Description:* Test the updated SSH configuration syntax for errors before safely reloading the SSH service to apply the new security rules.
   ``` bash
   sudo sshd -t && sudo systemctl reload sshd
- ``` 
+  ```
 
 ###  EC2-03.4 Create a named admin user with their own key
 * *Description:* Provision a dedicated non-root user with sudo privileges (wheel group) and configure their .ssh directory with strict permissions for key-based authentication.
