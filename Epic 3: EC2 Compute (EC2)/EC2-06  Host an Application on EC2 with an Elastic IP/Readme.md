@@ -43,11 +43,11 @@ cat /etc/nginx/conf.d/app.conf
 
 
 ### EC2-06.3: Reload Nginx and Test Through the Elastic IP
-*Summary:* Validated the Nginx configuration, reloaded the service, and verified end-to-end public HTTP access via the attached Elastic IP (34.227.0.207).
+*Summary:* Validated the Nginx configuration, reloaded the service, and verified end-to-end public HTTP access via the attached Elastic IP.
 
 ``` bash
 sudo nginx -t && sudo systemctl reload nginx
-curl http://34.227.0.207
+curl http://<elastic-ip>
 ```
 * *Description:* Tests Nginx syntax (nginx -t), reloads the configuration without downtime, and sends an HTTP request to http://34.227.0.207 confirming the response Hello from Sample App behind Nginx on EC2!.
 
