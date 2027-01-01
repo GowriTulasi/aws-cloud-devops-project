@@ -2,6 +2,7 @@
 
 Created a custom Amazon Machine Image (ami-0e27c691702b7b18e) from a configured EC2 instance (i-0cba8ef3e13e64c80), verified image availability, launched a test instance (i-0087cb7f02aa54832) to confirm the web application worked, and cleaned up all temporary test resources.
 
+
 ### EC2-10.1: Create an AMI from the Configured Instance
 
 Summary: Created a custom Amazon Machine Image from the configured EC2 instance without rebooting it.
@@ -17,6 +18,7 @@ aws ec2 create-image \
 * Description: Executed the command against instance i-0cba8ef3e13e64c80 to capture its root volume and configuration into ami-0e27c691702b7b18e while keeping the source server online via --no-reboot.
 
 
+
 ### EC2-10.2: Wait Until the Image Is Available
 
 Summary: Polled the AMI state until AWS completed the backing snapshot and marked the image as available.
@@ -28,9 +30,11 @@ aws ec2 wait image-available --image-ids <ami-id>
 * Description: Waited for ami-0e27c691702b7b18e to finish transitioning from pending to available and verified its final state using describe-images so it was ready to launch a test instance.
 
 
+
 ### EC2-10.3: Launch a Test Instance from the AMI and Confirm the App Works
 
 Summary: Launched a test EC2 instance from the newly created AMI and verified that the sample web application loaded over HTTP.
+
 
 ``` bash
 aws ec2 run-instances \
@@ -42,11 +46,13 @@ aws ec2 run-instances \
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=lab-ami-test}]'
 ```
 
+
 * Description: Launched test instance i-0087cb7f02aa54832 from ami-0e27c691702b7b18e in subnet subnet-0c1c6b0e832f48155 with security group sg-00be0c333ba9a2f2e, then accessed http://13.223.204.242 in the browser and confirmed the response
   
   ``` 
   Hello from Sample App behind Nginx on EC2!.
   ```
+
 
 ### EC2-10.4: Cleanup When Finished (Deregister AMI and Delete Snapshots)
 
