@@ -43,6 +43,7 @@ aws ec2 run-instances \
 ```
 
 * Description: Launched test instance i-0087cb7f02aa54832 from ami-0e27c691702b7b18e in subnet subnet-0c1c6b0e832f48155 with security group sg-00be0c333ba9a2f2e, then accessed http://13.223.204.242 in the browser and confirmed the response
+  
   ``` 
   Hello from Sample App behind Nginx on EC2!.
   ```
