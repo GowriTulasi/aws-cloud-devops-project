@@ -1,11 +1,11 @@
 # EC2-08 Enable EC2 Stop Protection and Termination Protection
 
-Protect an Amazon EC2 instance against accidental stops and terminations via the AWS Management Console, CLI, or API. This guide covers enabling both attributes, testing protection enforcement, and verifying the configuration.
+Configured API-level stop and termination protections on an existing Amazon EC2 instance (i-0cba8ef3e13e64c80) using AWS CloudShell, verified enforcement via intentional failure tests, and confirmed attribute states.
 
 
-### 1. Enable Stop Protection (EC2-08.1)
+### EC2-08.1: Enable Stop Protection
 
-Enable API stop protection so the instance cannot be stopped accidentally:
+Summary: Enabled API stop protection on the EC2 instance so it cannot be stopped accidentally through the AWS Console, CLI, or SDKs.
 
 ``` bash
 aws ec2 modify-instance-attribute \
@@ -13,9 +13,12 @@ aws ec2 modify-instance-attribute \
   --disable-api-stop
 ```
 
-### 2. Enable Termination Protection (EC2-08.2)
+* Description: Modifies the disableApiStop instance attribute to true, blocking standard stop requests while allowing reboots.
 
-Enable API termination protection so the instance cannot be terminated accidentally:
+
+### EC2-08.2: Enable Termination Protection
+
+Summary: Enabled API termination protection on the EC2 instance to prevent accidental permanent deletion.
 
 ``` bash
 aws ec2 modify-instance-attribute \
@@ -23,20 +26,23 @@ aws ec2 modify-instance-attribute \
   --disable-api-termination
 ```
 
-### 3. Prove Both Protections Work (EC2-08.3)
+* Description: Sets disableApiTermination to true at the AWS control-plane level so termination calls are rejected until explicitly unlocked.
 
-Attempt to stop and terminate the instance to confirm both calls are blocked with an OperationNotPermitted error:
+### EC2-08.3: Prove Both Protections Work
+
+Summary: Executed stop and terminate CLI calls against the protected instance to verify that AWS blocks both actions with an OperationNotPermitted error.
 
 ``` bash
 aws ec2 stop-instances --instance-ids i-0cba8ef3e13e64c80
 aws ec2 terminate-instances --instance-ids i-0cba8ef3e13e64c80
 ```
 
-> *Expected Output:* Both commands fail with An error occurred (OperationNotPermitted).
+* Description: Confirms active enforcement by validating that both StopInstances and TerminateInstances API operations fail with OperationNotPermitted.
 
-### 4. Confirm the Attributes (EC2-08.4)
 
-Verify that both DisableApiStop and DisableApiTermination are set to true:
+### EC2-08.4: Confirm the Attributes
+
+Summary: Queried the instance metadata via AWS CLI to confirm that both protection flags are actively set to true.
 
 ``` bash
 aws ec2 describe-instance-attribute \
@@ -48,13 +54,20 @@ aws ec2 describe-instance-attribute \
   --attribute disableApiTermination
 ```
 
+* Description: Reads DisableApiStop and DisableApiTermination directly from EC2 instance attributes, returning "Value": true for both parameters.
 
-## Best Practices
+### Best Practice: Configure OS-Level Shutdown Behavior
 
-* *OS-level shutdowns:* Stop and termination protections only block AWS API and Console actions. Set the instance-initiated shutdown behavior to stop so an OS-level shutdown (sudo shutdown -h now) does not terminate the instance:
-  bash
-  aws ec2 modify-instance-attribute \
-    --instance-id i-0cba8ef3e13e64c80 \
-    --instance-initiated-shutdown-behavior stop
+Summary: Updated instance-initiated shutdown behavior to stop so an OS-level shutdown command does not terminate the instance.
+
+bash
+aws ec2 modify-instance-attribute \
+  --instance-id i-0cba8ef3e13e64c80 \
+  --instance-initiated-shutdown-behavior stop
+
+
+* Description: Ensures that running sudo shutdown -h now inside the guest OS stops the instance rather than triggering termination, complementing API-level protections.
+
+
   
 * *Cleanup reminder:* Disable both protections (--no-disable-api-stop and --no-disable-api-termination) before attempting to terminate the instance in *EC2-12*.
