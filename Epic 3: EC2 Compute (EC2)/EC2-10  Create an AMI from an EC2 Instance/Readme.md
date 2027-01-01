@@ -61,4 +61,4 @@ aws ec2 delete-snapshot --snapshot-id <snap-id>
 
 * *Snapshot Billing Awareness:* Deregistering an AMI only removes the image registration; always run aws ec2 delete-snapshot afterward so orphaned EBS snapshots do not continue incurring storage charges.
 * *File System Integrity:* Using --no-reboot avoids downtime on live servers, whereas omitting --no-reboot ensures strict file system consistency during snapshot capture.
-*
+
